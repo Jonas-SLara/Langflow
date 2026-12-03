@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Roda a revisão em segundo plano para não travar o commit.
+set -a; [ -f .env ] && source .env; set +a
+mkdir -p .reviews
+SHA=$(git rev-parse --short HEAD)
+python3 scripts/review_commit.py HEAD > ".reviews/$SHA.md" 2>&1 &
+echo "Revisão do commit $SHA em andamento -> .reviews/$SHA.md"

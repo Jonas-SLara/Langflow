@@ -1,0 +1,15 @@
+services:
+  langflow:
+    image: langflowai/langflow:latest   # recomendado fixar uma versão, ex.: langflowai/langflow:1.x.y
+    ports:
+      - "7860:7860"
+    env_file: .env
+    environment:
+      - LANGFLOW_AUTO_LOGIN=false
+      - LANGFLOW_CONFIG_DIR=/app/langflow
+    volumes:
+      - langflow-data:/app/langflow
+    restart: unless-stopped
+
+volumes:
+  langflow-data:
